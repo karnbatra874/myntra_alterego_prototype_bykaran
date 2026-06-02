@@ -1,0 +1,5 @@
+@import './styles/alterego.css';
+
+#root {
+  min-height: 100svh;
+}

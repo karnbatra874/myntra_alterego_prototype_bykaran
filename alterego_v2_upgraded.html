@@ -1,0 +1,1624 @@
+<style>
+  @import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap");
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  #ae-root {
+    font-family: "DM Sans", sans-serif;
+    background: var(--color-background-tertiary);
+    padding: 0 0 40px;
+    color: var(--color-text-primary);
+  }
+  .screen {
+    display: none;
+  }
+  .screen.active {
+    display: block;
+  }
+  .phone-shell {
+    width: 360px;
+    margin: 0 auto;
+    background: var(--color-background-primary);
+    border-radius: 28px;
+    border: 0.5px solid var(--color-border-secondary);
+    overflow: hidden;
+    position: relative;
+    min-height: 580px;
+  }
+  .screen-label {
+    text-align: center;
+    font-size: 11px;
+    font-family: "Space Mono", monospace;
+    color: var(--color-text-tertiary);
+    padding: 12px 0 8px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .nav-dots {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    padding: 16px 0 0;
+  }
+  .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--color-border-secondary);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .dot.active {
+    width: 18px;
+    border-radius: 3px;
+    background: #e3414c;
+  }
+  .nav-btns {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    padding: 12px 0 0;
+  }
+  .nav-btns button {
+    font-family: "Space Mono", monospace;
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    padding: 7px 14px;
+    border-radius: var(--border-radius-md);
+    border: 0.5px solid var(--color-border-secondary);
+    background: var(--color-background-primary);
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    text-transform: uppercase;
+  }
+  .nav-btns button:hover {
+    background: var(--color-background-secondary);
+  }
+  .nav-btns button.primary {
+    background: #e3414c;
+    color: white;
+    border-color: #e3414c;
+    font-weight: 700;
+  }
+  .nav-btns button.primary:hover {
+    background: #c93540;
+  }
+
+  .m-header {
+    background: white;
+    padding: 10px 14px 8px;
+    border-bottom: 0.5px solid #eee;
+  }
+  .m-logo {
+    font-family: "Bebas Neue", sans-serif;
+    font-size: 26px;
+    color: #e3414c;
+    letter-spacing: 1px;
+  }
+  .m-tagline {
+    font-size: 9px;
+    color: #e3414c;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: -4px;
+  }
+  .m-search {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #f5f5f5;
+    border-radius: 6px;
+    padding: 7px 10px;
+    margin-top: 8px;
+  }
+  .m-search input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    font-size: 12px;
+    color: #666;
+    outline: none;
+    font-family: "DM Sans", sans-serif;
+  }
+  .m-filters {
+    display: flex;
+    gap: 6px;
+    padding: 8px 14px;
+    overflow-x: auto;
+  }
+  .m-filter-chip {
+    white-space: nowrap;
+    font-size: 10px;
+    padding: 4px 10px;
+    border: 0.5px solid #ddd;
+    border-radius: 12px;
+    color: #555;
+    background: white;
+  }
+  .m-filter-chip.active {
+    border-color: #e3414c;
+    color: #e3414c;
+    background: #fff0f0;
+  }
+  .m-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: #eee;
+  }
+  .m-card {
+    background: white;
+    padding: 0 0 10px;
+  }
+  .m-card-img {
+    width: 100%;
+    aspect-ratio: 3/4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+  }
+  .m-card-brand {
+    font-size: 9px;
+    color: #999;
+    padding: 0 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .m-card-name {
+    font-size: 11px;
+    color: #333;
+    padding: 2px 8px;
+    font-weight: 500;
+  }
+  .m-card-price {
+    font-size: 12px;
+    color: #333;
+    padding: 2px 8px;
+    font-weight: 600;
+  }
+  .m-card-off {
+    font-size: 10px;
+    color: #14ae5c;
+    padding: 0 8px;
+  }
+  .m-fatigue {
+    background: #fff8e1;
+    border-top: 0.5px solid #fbbf24;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .m-fatigue-text {
+    font-size: 10px;
+    color: #92400e;
+    line-height: 1.4;
+  }
+
+  .ae-header {
+    padding: 14px 16px 10px;
+    background: #0a0a0a;
+    color: white;
+  }
+  .ae-wordmark {
+    font-family: "Bebas Neue", sans-serif;
+    font-size: 30px;
+    letter-spacing: 3px;
+    color: white;
+    line-height: 1;
+  }
+  .ae-wordmark span {
+    color: #e3414c;
+  }
+  .ae-sub {
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #666;
+    margin-top: 2px;
+  }
+  .ae-body {
+    padding: 14px 16px;
+    background: var(--color-background-primary);
+  }
+  .ae-step {
+    margin-bottom: 14px;
+  }
+  .ae-step-label {
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-text-tertiary);
+    margin-bottom: 8px;
+    font-family: "Space Mono", monospace;
+  }
+
+  .ae-selfie-row {
+    display: flex;
+    gap: 8px;
+    align-items: stretch;
+  }
+  .ae-selfie-box {
+    flex: 1;
+    border: 1px dashed #e3414c66;
+    border-radius: var(--border-radius-lg);
+    padding: 10px 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    background: #e3414c06;
+    cursor: pointer;
+  }
+  .ae-selfie-icon {
+    font-size: 22px;
+  }
+  .ae-selfie-title {
+    font-size: 10px;
+    font-weight: 500;
+    color: var(--color-text-primary);
+    text-align: center;
+  }
+  .ae-selfie-sub {
+    font-size: 9px;
+    color: var(--color-text-tertiary);
+    text-align: center;
+    line-height: 1.3;
+  }
+  .ae-selfie-badge {
+    font-size: 8px;
+    padding: 2px 6px;
+    border-radius: 8px;
+    background: #e3414c;
+    color: white;
+    font-family: "Space Mono", monospace;
+    margin-top: 2px;
+  }
+
+  .ae-primary-event {
+    border: 1px solid #e3414c;
+    border-radius: var(--border-radius-lg);
+    padding: 12px 14px;
+    background: #e3414c0a;
+    margin-bottom: 14px;
+  }
+  .ae-event-crown {
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #e3414c;
+    font-family: "Space Mono", monospace;
+    margin-bottom: 6px;
+  }
+  .ae-event-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .ae-event-icon {
+    font-size: 20px;
+  }
+  .ae-event-info {
+    flex: 1;
+  }
+  .ae-event-title {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--color-text-primary);
+  }
+  .ae-event-meta {
+    font-size: 10px;
+    color: var(--color-text-secondary);
+    margin-top: 2px;
+  }
+  .ae-event-pill {
+    font-size: 9px;
+    padding: 3px 8px;
+    border-radius: 8px;
+    background: #e3414c;
+    color: white;
+    font-family: "Space Mono", monospace;
+  }
+
+  .ae-vibe-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .ae-vibe-card {
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: var(--border-radius-md);
+    padding: 9px 11px;
+    cursor: pointer;
+    transition: all 0.15s;
+    position: relative;
+    overflow: hidden;
+  }
+  .ae-vibe-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: transparent;
+    transition: background 0.15s;
+  }
+  .ae-vibe-card.sel {
+    border-color: #e3414c;
+    background: #e3414c08;
+  }
+  .ae-vibe-card.sel::before {
+    background: #e3414c;
+  }
+  .ae-vibe-emoji {
+    font-size: 16px;
+    margin-bottom: 2px;
+  }
+  .ae-vibe-name {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--color-text-primary);
+  }
+  .ae-vibe-desc {
+    font-size: 9px;
+    color: var(--color-text-tertiary);
+    margin-top: 1px;
+  }
+  .ae-cta {
+    width: 100%;
+    padding: 13px;
+    background: #e3414c;
+    color: white;
+    border: none;
+    border-radius: var(--border-radius-md);
+    font-family: "Bebas Neue", sans-serif;
+    font-size: 18px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    margin-top: 4px;
+  }
+
+  .ae-loading {
+    background: #0a0a0a;
+    min-height: 580px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 24px;
+  }
+  .ae-load-logo {
+    font-family: "Bebas Neue", sans-serif;
+    font-size: 36px;
+    letter-spacing: 4px;
+    color: white;
+    text-align: center;
+  }
+  .ae-load-logo span {
+    color: #e3414c;
+  }
+  .ae-load-subtitle {
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #444;
+    margin-bottom: 36px;
+    text-align: center;
+  }
+  .ae-load-steps {
+    width: 100%;
+  }
+  .ae-load-step {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 0.5px solid #1a1a1a;
+  }
+  .ae-load-step:last-child {
+    border-bottom: none;
+  }
+  .ae-step-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    flex-shrink: 0;
+    border: 1px solid #333;
+  }
+  .ae-step-icon.done {
+    background: #e3414c;
+    border-color: #e3414c;
+  }
+  .ae-step-icon.active {
+    border-color: #e3414c;
+  }
+  .ae-step-icon.idle {
+    border-color: #222;
+  }
+  .ae-step-texts {
+    flex: 1;
+  }
+  .ae-step-title {
+    font-size: 12px;
+    color: white;
+    font-weight: 500;
+  }
+  .ae-step-detail {
+    font-size: 10px;
+    color: #555;
+    margin-top: 1px;
+  }
+  .ae-step-detail.active {
+    color: #e3414c;
+  }
+  .ae-progress-bar {
+    margin-top: 28px;
+    width: 100%;
+  }
+  .ae-progress-track {
+    background: #1a1a1a;
+    border-radius: 2px;
+    height: 3px;
+    width: 100%;
+    overflow: hidden;
+  }
+  .ae-progress-fill {
+    height: 100%;
+    background: #e3414c;
+    border-radius: 2px;
+    transition: width 0.6s ease;
+  }
+  .ae-progress-label {
+    font-size: 9px;
+    color: #444;
+    text-align: right;
+    margin-top: 6px;
+    font-family: "Space Mono", monospace;
+  }
+
+  .ae-lb-header {
+    background: #0a0a0a;
+    color: white;
+    padding: 14px 16px;
+  }
+  .ae-lb-inspired {
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #e3414c;
+    font-family: "Space Mono", monospace;
+  }
+  .ae-lb-title {
+    font-family: "Bebas Neue", sans-serif;
+    font-size: 26px;
+    letter-spacing: 2px;
+    line-height: 1;
+    margin-top: 2px;
+  }
+  .ae-lb-meta {
+    font-size: 10px;
+    color: #555;
+    margin-top: 3px;
+  }
+  .ae-lb-tabs {
+    display: flex;
+    background: var(--color-background-secondary);
+    border-bottom: 0.5px solid var(--color-border-tertiary);
+  }
+  .ae-lb-tab {
+    flex: 1;
+    padding: 9px 4px;
+    text-align: center;
+    font-size: 10px;
+    font-family: "Space Mono", monospace;
+    color: var(--color-text-tertiary);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .ae-lb-tab.active {
+    color: #e3414c;
+    border-bottom-color: #e3414c;
+  }
+  .ae-lb-body {
+    padding: 12px 16px;
+  }
+  .ae-dna-strip {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 10px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+  }
+  .ae-dna-pill {
+    white-space: nowrap;
+    font-size: 9px;
+    padding: 4px 10px;
+    border: 0.5px solid #e3414c44;
+    border-radius: 12px;
+    color: #e3414c;
+    background: #e3414c0a;
+    font-family: "Space Mono", monospace;
+    letter-spacing: 0.04em;
+  }
+
+  .ae-why-block {
+    background: #0a0a0a;
+    border-radius: var(--border-radius-md);
+    padding: 10px 12px;
+    margin-bottom: 10px;
+  }
+  .ae-why-header {
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #e3414c;
+    font-family: "Space Mono", monospace;
+    margin-bottom: 8px;
+  }
+  .ae-why-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 3px 0;
+  }
+  .ae-why-check {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #e3414c;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9px;
+    color: white;
+    flex-shrink: 0;
+  }
+  .ae-why-text {
+    font-size: 11px;
+    color: #ccc;
+  }
+  .ae-why-text span {
+    color: #e3414c;
+    font-weight: 500;
+  }
+
+  .ae-outfit-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .ae-outfit-piece {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: var(--border-radius-md);
+    padding: 9px;
+    background: var(--color-background-primary);
+  }
+  .ae-outfit-layer {
+    width: 4px;
+    align-self: stretch;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+  .ae-outfit-img {
+    width: 46px;
+    height: 54px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    background: var(--color-background-secondary);
+    flex-shrink: 0;
+  }
+  .ae-outfit-info {
+    flex: 1;
+    min-width: 0;
+  }
+  .ae-outfit-category {
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--color-text-tertiary);
+    font-family: "Space Mono", monospace;
+  }
+  .ae-outfit-brand {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--color-text-primary);
+    margin-top: 1px;
+  }
+  .ae-outfit-name {
+    font-size: 11px;
+    color: var(--color-text-secondary);
+    margin-top: 1px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .ae-outfit-price {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--color-text-primary);
+    margin-top: 2px;
+  }
+  .ae-outfit-why {
+    font-size: 9px;
+    color: #e3414c;
+    margin-top: 1px;
+    font-style: italic;
+  }
+  .ae-total-bar {
+    margin-top: 10px;
+    padding: 10px 12px;
+    background: #0a0a0a;
+    border-radius: var(--border-radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .ae-total-label {
+    font-size: 11px;
+    color: #888;
+  }
+  .ae-total-price {
+    font-family: "Bebas Neue", sans-serif;
+    font-size: 22px;
+    color: white;
+    letter-spacing: 1px;
+  }
+  .ae-total-vs {
+    font-size: 9px;
+    color: #444;
+    margin-top: 1px;
+    text-align: right;
+  }
+
+  .ba-section {
+    padding: 14px 16px;
+    background: var(--color-background-secondary);
+    border-top: 0.5px solid var(--color-border-tertiary);
+  }
+  .ba-label {
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-text-tertiary);
+    font-family: "Space Mono", monospace;
+    margin-bottom: 10px;
+  }
+  .ba-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .ba-card {
+    border-radius: var(--border-radius-md);
+    overflow: hidden;
+    border: 0.5px solid var(--color-border-tertiary);
+  }
+  .ba-card-top {
+    padding: 8px 10px;
+    background: var(--color-background-primary);
+  }
+  .ba-card-tag {
+    font-size: 8px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-family: "Space Mono", monospace;
+    margin-bottom: 6px;
+  }
+  .ba-card-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    margin-bottom: 6px;
+  }
+  .ba-card-style-name {
+    font-size: 11px;
+    font-weight: 500;
+  }
+  .ba-card-items {
+    font-size: 10px;
+    color: var(--color-text-secondary);
+    margin-top: 2px;
+    line-height: 1.4;
+  }
+  .ba-card-bottom {
+    padding: 8px 10px;
+    font-size: 10px;
+  }
+
+  .ae-rev-banner {
+    margin: 10px 16px;
+    background: #e3414c;
+    border-radius: var(--border-radius-md);
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .ae-rev-numbers {
+    flex: 1;
+  }
+  .ae-rev-before {
+    font-size: 9px;
+    color: #ffaaaa;
+    font-family: "Space Mono", monospace;
+  }
+  .ae-rev-after {
+    font-family: "Bebas Neue", sans-serif;
+    font-size: 22px;
+    color: white;
+    letter-spacing: 1px;
+    line-height: 1;
+  }
+  .ae-rev-label {
+    font-size: 9px;
+    color: #ffcccc;
+    margin-top: 1px;
+  }
+  .ae-rev-arrow {
+    font-family: "Bebas Neue", sans-serif;
+    font-size: 28px;
+    color: #ffffff88;
+  }
+
+  .ae-cart-header {
+    background: #0a0a0a;
+    padding: 14px 16px;
+  }
+  .ae-cart-title {
+    font-family: "Bebas Neue", sans-serif;
+    font-size: 26px;
+    letter-spacing: 2px;
+    color: white;
+  }
+  .ae-cart-sub {
+    font-size: 10px;
+    color: #e3414c;
+    font-family: "Space Mono", monospace;
+    letter-spacing: 0.08em;
+    margin-top: 2px;
+  }
+  .ae-cart-body {
+    padding: 14px 16px;
+  }
+  .ae-cart-item {
+    display: flex;
+    gap: 10px;
+    padding: 9px 0;
+    border-bottom: 0.5px solid var(--color-border-tertiary);
+    align-items: center;
+  }
+  .ae-cart-img {
+    width: 46px;
+    height: 54px;
+    border-radius: 6px;
+    background: var(--color-background-secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .ae-cart-info {
+    flex: 1;
+    min-width: 0;
+  }
+  .ae-cart-brand {
+    font-size: 9px;
+    color: var(--color-text-tertiary);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .ae-cart-name {
+    font-size: 11px;
+    font-weight: 500;
+    margin-top: 1px;
+  }
+  .ae-cart-size {
+    font-size: 10px;
+    color: var(--color-text-secondary);
+    margin-top: 1px;
+  }
+  .ae-cart-size-ai {
+    font-size: 9px;
+    color: #14ae5c;
+    margin-top: 1px;
+    font-family: "Space Mono", monospace;
+  }
+  .ae-cart-price {
+    font-size: 13px;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+  .ae-cart-summary {
+    margin-top: 12px;
+    padding: 10px 12px;
+    background: var(--color-background-secondary);
+    border-radius: var(--border-radius-md);
+  }
+  .ae-cart-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    padding: 3px 0;
+    color: var(--color-text-secondary);
+  }
+  .ae-cart-row.total {
+    font-weight: 600;
+    color: var(--color-text-primary);
+    font-size: 14px;
+    border-top: 0.5px solid var(--color-border-secondary);
+    margin-top: 6px;
+    padding-top: 8px;
+  }
+  .ae-return-block {
+    margin-top: 10px;
+    padding: 10px 12px;
+    background: var(--color-background-secondary);
+    border-radius: var(--border-radius-md);
+    border: 0.5px solid var(--color-border-secondary);
+  }
+  .ae-return-label {
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-text-tertiary);
+    font-family: "Space Mono", monospace;
+    margin-bottom: 6px;
+  }
+  .ae-return-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+  }
+  .ae-return-good {
+    color: #14ae5c;
+    font-weight: 500;
+    font-size: 12px;
+  }
+  .ae-aov-bar {
+    margin-top: 10px;
+    padding: 10px 12px;
+    background: #e3414c;
+    border-radius: var(--border-radius-md);
+  }
+  .ae-aov-title {
+    font-family: "Bebas Neue", sans-serif;
+    font-size: 16px;
+    color: white;
+    letter-spacing: 1px;
+  }
+  .ae-aov-compare {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 4px;
+  }
+  .ae-aov-old {
+    font-size: 11px;
+    color: #ffaaaa;
+    text-decoration: line-through;
+  }
+  .ae-aov-arrow {
+    color: #ffcccc;
+    font-size: 12px;
+  }
+  .ae-aov-new {
+    font-size: 14px;
+    font-weight: 600;
+    color: white;
+  }
+  .ae-aov-mult {
+    font-size: 9px;
+    color: #ffcccc;
+    margin-top: 2px;
+    font-family: "Space Mono", monospace;
+  }
+  .ae-place-btn {
+    width: 100%;
+    padding: 13px;
+    background: #e3414c;
+    border: none;
+    border-radius: var(--border-radius-md);
+    font-family: "Bebas Neue", sans-serif;
+    font-size: 20px;
+    letter-spacing: 2px;
+    color: white;
+    cursor: pointer;
+    margin-top: 12px;
+  }
+  .ae-place-btn:hover {
+    background: #c93540;
+  }
+  .ae-secured {
+    text-align: center;
+    font-size: 9px;
+    color: var(--color-text-tertiary);
+    margin-top: 7px;
+    font-family: "Space Mono", monospace;
+    letter-spacing: 0.06em;
+  }
+
+  .pulse-dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #e3414c;
+    margin-right: 5px;
+    vertical-align: middle;
+    animation: pulse 1.4s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%,
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.4;
+      transform: scale(0.7);
+    }
+  }
+  .tag-new {
+    font-size: 8px;
+    padding: 2px 6px;
+    border-radius: 8px;
+    background: #e3414c;
+    color: white;
+    font-family: "Space Mono", monospace;
+    vertical-align: middle;
+    margin-left: 4px;
+  }
+</style>
+
+<h2 class="sr-only">
+  Myntra AlterEgo v2 hackathon prototype — upgraded with selfie feedback loop,
+  before/after transformation, and event-first positioning
+</h2>
+
+<div id="ae-root">
+  <div class="nav-dots" id="dots">
+    <div class="dot active" onclick="goTo(0)"></div>
+    <div class="dot" onclick="goTo(1)"></div>
+    <div class="dot" onclick="goTo(2)"></div>
+    <div class="dot" onclick="goTo(3)"></div>
+    <div class="dot" onclick="goTo(4)"></div>
+  </div>
+  <div class="screen-label" id="screen-label">
+    01 — CURRENT MYNTRA (Problem)
+  </div>
+
+  <div class="phone-shell">
+    <!-- S1: MYNTRA CLONE -->
+    <div class="screen active" id="s0">
+      <div class="m-header">
+        <div class="m-logo">Myntra</div>
+        <div class="m-tagline">India's Fashion Expert</div>
+        <div class="m-search">
+          <i
+            class="ti ti-search"
+            style="font-size: 15px; color: #aaa"
+            aria-hidden="true"
+          ></i>
+          <input type="text" placeholder="Search for brands, products..." />
+          <i
+            class="ti ti-adjustments-horizontal"
+            style="font-size: 15px; color: #aaa"
+            aria-hidden="true"
+          ></i>
+        </div>
+      </div>
+      <div class="m-filters">
+        <div class="m-filter-chip active">Men</div>
+        <div class="m-filter-chip">Topwear</div>
+        <div class="m-filter-chip">Bottomwear</div>
+        <div class="m-filter-chip">Footwear</div>
+        <div class="m-filter-chip">Formal</div>
+      </div>
+      <div class="m-grid">
+        <div class="m-card">
+          <div class="m-card-img" style="background: #f7f0e6">👕</div>
+          <div class="m-card-brand">H&M</div>
+          <div class="m-card-name">Oversized Shirt</div>
+          <div class="m-card-price">₹999</div>
+          <div class="m-card-off">40% off</div>
+        </div>
+        <div class="m-card">
+          <div class="m-card-img" style="background: #ebf0f7">👖</div>
+          <div class="m-card-brand">Roadster</div>
+          <div class="m-card-name">Slim Fit Jeans</div>
+          <div class="m-card-price">₹1299</div>
+          <div class="m-card-off">30% off</div>
+        </div>
+        <div class="m-card">
+          <div class="m-card-img" style="background: #f0ebf7">👟</div>
+          <div class="m-card-brand">Nike</div>
+          <div class="m-card-name">Air Force Sneaker</div>
+          <div class="m-card-price">₹4999</div>
+          <div class="m-card-off">10% off</div>
+        </div>
+        <div class="m-card">
+          <div class="m-card-img" style="background: #f7f0eb">🧥</div>
+          <div class="m-card-brand">Jack & Jones</div>
+          <div class="m-card-name">Bomber Jacket</div>
+          <div class="m-card-price">₹2499</div>
+          <div class="m-card-off">25% off</div>
+        </div>
+      </div>
+      <div class="m-fatigue">
+        <div style="font-size: 18px">😵</div>
+        <div class="m-fatigue-text">
+          <strong>Decision fatigue in progress.</strong><br />18 products opened
+          · Cart abandoned · Session ending.
+        </div>
+      </div>
+    </div>
+
+    <!-- S2: INPUT (Event-First) -->
+    <div class="screen" id="s1">
+      <div class="ae-header">
+        <div class="ae-wordmark">ALTER<span>EGO</span></div>
+        <div class="ae-sub">Who are you dressing for today?</div>
+      </div>
+      <div class="ae-body">
+        <div class="ae-primary-event">
+          <div class="ae-event-crown">🎯 Primary — Your Event</div>
+          <div class="ae-event-row">
+            <div class="ae-event-icon">🎓</div>
+            <div class="ae-event-info">
+              <div class="ae-event-title">College Farewell</div>
+              <div class="ae-event-meta">
+                Outdoor venue · Evening · Budget ₹5000
+              </div>
+            </div>
+            <div class="ae-event-pill">Active</div>
+          </div>
+        </div>
+
+        <div class="ae-step">
+          <div class="ae-step-label">02 — Add yourself</div>
+          <div class="ae-selfie-row">
+            <div class="ae-selfie-box">
+              <div class="ae-selfie-icon">🤳</div>
+              <div class="ae-selfie-title">Selfie</div>
+              <div class="ae-selfie-sub">Body type · Face · Skin tone</div>
+              <div class="ae-selfie-badge">AI reads you</div>
+            </div>
+            <div
+              class="ae-selfie-box"
+              style="border-color: #a855f766; background: #a855f706"
+            >
+              <div class="ae-selfie-icon">📸</div>
+              <div class="ae-selfie-title">Instagram</div>
+              <div class="ae-selfie-sub">Upload a screenshot or grid</div>
+              <div class="ae-selfie-badge" style="background: #a855f7">
+                AI extracts style
+              </div>
+            </div>
+            <div
+              class="ae-selfie-box"
+              style="border-color: #f97316; background: #f9731606"
+            >
+              <div class="ae-selfie-icon">📌</div>
+              <div class="ae-selfie-title">Pinterest</div>
+              <div class="ae-selfie-sub">Moodboard or pins</div>
+              <div class="ae-selfie-badge" style="background: #f97316">
+                AI reads palette
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ae-step">
+          <div class="ae-step-label">03 — Style anchor</div>
+          <div class="ae-vibe-grid" id="vibe-grid">
+            <div class="ae-vibe-card sel" onclick="selVibe(this)">
+              <div class="ae-vibe-emoji">🎵</div>
+              <div class="ae-vibe-name">AP Dhillon</div>
+              <div class="ae-vibe-desc">Street Luxury · Desi Goth</div>
+            </div>
+            <div class="ae-vibe-card" onclick="selVibe(this)">
+              <div class="ae-vibe-emoji">🪴</div>
+              <div class="ae-vibe-name">Korean Minimal</div>
+              <div class="ae-vibe-desc">Clean · Tonal · Quiet</div>
+            </div>
+            <div class="ae-vibe-card" onclick="selVibe(this)">
+              <div class="ae-vibe-emoji">💎</div>
+              <div class="ae-vibe-name">Old Money</div>
+              <div class="ae-vibe-desc">Tailored · Understated</div>
+            </div>
+            <div class="ae-vibe-card" onclick="selVibe(this)">
+              <div class="ae-vibe-emoji">🏙️</div>
+              <div class="ae-vibe-name">Mumbai Streets</div>
+              <div class="ae-vibe-desc">Bold · Local · Loud</div>
+            </div>
+          </div>
+        </div>
+        <button class="ae-cta" onclick="goTo(2)">GENERATE MY LOOK →</button>
+      </div>
+    </div>
+
+    <!-- S3: LOADING -->
+    <div class="screen" id="s2">
+      <div class="ae-loading">
+        <div class="ae-load-logo">ALTER<span>EGO</span></div>
+        <div class="ae-load-subtitle">
+          4 agents · College farewell · AP Dhillon anchor
+        </div>
+        <div class="ae-load-steps">
+          <div class="ae-load-step">
+            <div class="ae-step-icon done" id="si0">✓</div>
+            <div class="ae-step-texts">
+              <div class="ae-step-title">Style DNA Agent</div>
+              <div class="ae-step-detail">
+                Athletic build · Oval face · Warm undertone · Size M
+              </div>
+            </div>
+          </div>
+          <div class="ae-load-step">
+            <div class="ae-step-icon active" id="si1">⟳</div>
+            <div class="ae-step-texts">
+              <div class="ae-step-title">Cultural Anchor Agent</div>
+              <div class="ae-step-detail active">
+                <span class="pulse-dot"></span>Extracting silhouette cues from
+                AP Dhillon...
+              </div>
+            </div>
+          </div>
+          <div class="ae-load-step">
+            <div class="ae-step-icon idle" id="si2">—</div>
+            <div class="ae-step-texts">
+              <div class="ae-step-title">Drip Deconstruction Agent</div>
+              <div class="ae-step-detail">
+                Pending — matching Myntra inventory
+              </div>
+            </div>
+          </div>
+          <div class="ae-load-step">
+            <div class="ae-step-icon idle" id="si3">—</div>
+            <div class="ae-step-texts">
+              <div class="ae-step-title">Event Context Agent</div>
+              <div class="ae-step-detail">
+                Pending — farewell · evening · outdoor · ₹5000
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="ae-progress-bar">
+          <div class="ae-progress-track">
+            <div
+              class="ae-progress-fill"
+              id="progfill"
+              style="width: 38%"
+            ></div>
+          </div>
+          <div class="ae-progress-label" id="prog-pct">38%</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- S4: LOOKBOOK (with Why This Works + Before/After) -->
+    <div class="screen" id="s3">
+      <div class="ae-lb-header">
+        <div class="ae-lb-inspired">
+          Style anchor — AP Dhillon · Event — College Farewell
+        </div>
+        <div class="ae-lb-title">YOUR LOOK IS READY</div>
+        <div class="ae-lb-meta">
+          4 pieces · Under ₹5000 · Built for you, specifically
+        </div>
+      </div>
+      <div class="ae-lb-tabs">
+        <div class="ae-lb-tab active">This Look</div>
+        <div class="ae-lb-tab">Weekend</div>
+        <div class="ae-lb-tab">Budget</div>
+        <div class="ae-lb-tab">Premium</div>
+      </div>
+      <div class="ae-lb-body">
+        <div class="ae-why-block">
+          <div class="ae-why-header">Why this works for you</div>
+          <div class="ae-why-row">
+            <div class="ae-why-check">✓</div>
+            <div class="ae-why-text">
+              Oversized jacket <span>balances your shoulder width</span>
+            </div>
+          </div>
+          <div class="ae-why-row">
+            <div class="ae-why-check">✓</div>
+            <div class="ae-why-text">
+              Wide-leg pants <span>add height</span> for your 5'9" frame
+            </div>
+          </div>
+          <div class="ae-why-row">
+            <div class="ae-why-check">✓</div>
+            <div class="ae-why-text">
+              Dark palette <span>works with your warm undertone</span>
+            </div>
+          </div>
+          <div class="ae-why-row">
+            <div class="ae-why-check">✓</div>
+            <div class="ae-why-text">
+              Chunky sole <span>complements oval face shape</span>
+            </div>
+          </div>
+          <div class="ae-why-row">
+            <div class="ae-why-check">✓</div>
+            <div class="ae-why-text">
+              All pieces sized <span>Medium — 92% confidence</span>
+            </div>
+          </div>
+        </div>
+        <div class="ae-dna-strip">
+          <div class="ae-dna-pill">Oversized Silhouette</div>
+          <div class="ae-dna-pill">Dark Palette</div>
+          <div class="ae-dna-pill">Chunky Sole</div>
+          <div class="ae-dna-pill">Statement Layer</div>
+        </div>
+        <div class="ae-outfit-stack">
+          <div class="ae-outfit-piece">
+            <div class="ae-outfit-layer" style="background: #e3414c"></div>
+            <div class="ae-outfit-img">🧥</div>
+            <div class="ae-outfit-info">
+              <div class="ae-outfit-category">Outerwear</div>
+              <div class="ae-outfit-brand">H&M Oversized</div>
+              <div class="ae-outfit-name">Black Bomber Jacket</div>
+              <div class="ae-outfit-price">₹1,499</div>
+              <div class="ae-outfit-why">
+                "Matches AP's layered silhouette cue"
+              </div>
+            </div>
+          </div>
+          <div class="ae-outfit-piece">
+            <div class="ae-outfit-layer" style="background: #222"></div>
+            <div class="ae-outfit-img">👕</div>
+            <div class="ae-outfit-info">
+              <div class="ae-outfit-category">Inner</div>
+              <div class="ae-outfit-brand">Roadster</div>
+              <div class="ae-outfit-name">Washed Graphic Tee</div>
+              <div class="ae-outfit-price">₹699</div>
+              <div class="ae-outfit-why">
+                "Distressed print = street luxury"
+              </div>
+            </div>
+          </div>
+          <div class="ae-outfit-piece">
+            <div class="ae-outfit-layer" style="background: #444"></div>
+            <div class="ae-outfit-img">👖</div>
+            <div class="ae-outfit-info">
+              <div class="ae-outfit-category">Bottomwear</div>
+              <div class="ae-outfit-brand">Snitch</div>
+              <div class="ae-outfit-name">Baggy Cargo Pants</div>
+              <div class="ae-outfit-price">₹1,199</div>
+              <div class="ae-outfit-why">
+                "Wide-leg = cultural anchor match"
+              </div>
+            </div>
+          </div>
+          <div class="ae-outfit-piece">
+            <div class="ae-outfit-layer" style="background: #888"></div>
+            <div class="ae-outfit-img">👟</div>
+            <div class="ae-outfit-info">
+              <div class="ae-outfit-category">Footwear</div>
+              <div class="ae-outfit-brand">Puma</div>
+              <div class="ae-outfit-name">Suede Classic Sneakers</div>
+              <div class="ae-outfit-price">₹1,299</div>
+              <div class="ae-outfit-why">"Chunky without excess"</div>
+            </div>
+          </div>
+        </div>
+        <div class="ae-total-bar">
+          <div>
+            <div class="ae-total-label">Complete look</div>
+            <div class="ae-total-vs" style="color: #555">
+              event-ready · under budget
+            </div>
+          </div>
+          <div style="text-align: right">
+            <div class="ae-total-price">₹4,696</div>
+            <div class="ae-total-vs">saves ₹304</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ba-section">
+        <div class="ba-label">Before vs After — Your Transformation</div>
+        <div class="ba-cards">
+          <div class="ba-card">
+            <div class="ba-card-top">
+              <div class="ba-card-tag" style="color: #999">Before AlterEgo</div>
+              <div class="ba-card-avatar" style="background: #f5f5f5">😐</div>
+              <div
+                class="ba-card-style-name"
+                style="color: var(--color-text-primary)"
+              >
+                Generic shopper
+              </div>
+              <div class="ba-card-items">
+                Random shirt<br />Old jeans<br />White sneakers
+              </div>
+            </div>
+            <div
+              class="ba-card-bottom"
+              style="background: #f9f9f9; color: #999"
+            >
+              ₹1,500 spent · 45 min browsing
+            </div>
+          </div>
+          <div class="ba-card" style="border-color: #e3414c">
+            <div class="ba-card-top" style="background: #0a0a0a">
+              <div class="ba-card-tag" style="color: #e3414c">
+                After AlterEgo
+              </div>
+              <div class="ba-card-avatar" style="background: #e3414c22">😎</div>
+              <div class="ba-card-style-name" style="color: white">
+                AP Dhillon energy
+              </div>
+              <div class="ba-card-items" style="color: #aaa">
+                Bomber + Cargo<br />Graphic Tee<br />Puma Suede
+              </div>
+            </div>
+            <div
+              class="ba-card-bottom"
+              style="background: #e3414c; color: white"
+            >
+              ₹4,696 spent · 3 min total
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- S5: CART (with Size AI + Returns + AOV headline) -->
+    <div class="screen" id="s4">
+      <div class="ae-cart-header">
+        <div class="ae-cart-title">COMPLETE THE LOOK</div>
+        <div class="ae-cart-sub">
+          4 items · AP Dhillon Farewell Build · All sized by AI
+        </div>
+      </div>
+      <div class="ae-rev-banner">
+        <div class="ae-rev-numbers">
+          <div class="ae-rev-before">Avg Myntra order: ₹1,500</div>
+          <div class="ae-rev-after">₹4,696</div>
+          <div class="ae-rev-label">
+            AlterEgo avg outfit value — 4.3× uplift
+          </div>
+        </div>
+        <div class="ae-rev-arrow">→</div>
+      </div>
+      <div class="ae-cart-body">
+        <div class="ae-cart-item">
+          <div class="ae-cart-img">🧥</div>
+          <div class="ae-cart-info">
+            <div class="ae-cart-brand">H&M</div>
+            <div class="ae-cart-name">Black Bomber Jacket</div>
+            <div class="ae-cart-size">Black · AI-fitted</div>
+            <div class="ae-cart-size-ai">
+              Size M · 92% confidence · ↓ return risk
+            </div>
+          </div>
+          <div class="ae-cart-price">₹1,499</div>
+        </div>
+        <div class="ae-cart-item">
+          <div class="ae-cart-img">👕</div>
+          <div class="ae-cart-info">
+            <div class="ae-cart-brand">Roadster</div>
+            <div class="ae-cart-name">Washed Graphic Tee</div>
+            <div class="ae-cart-size">Charcoal · AI-fitted</div>
+            <div class="ae-cart-size-ai">
+              Size M · 95% confidence · ↓ return risk
+            </div>
+          </div>
+          <div class="ae-cart-price">₹699</div>
+        </div>
+        <div class="ae-cart-item">
+          <div class="ae-cart-img">👖</div>
+          <div class="ae-cart-info">
+            <div class="ae-cart-brand">Snitch</div>
+            <div class="ae-cart-name">Baggy Cargo Pants</div>
+            <div class="ae-cart-size">Olive · AI-fitted</div>
+            <div class="ae-cart-size-ai">
+              Size 30 · 89% confidence · ↓ return risk
+            </div>
+          </div>
+          <div class="ae-cart-price">₹1,199</div>
+        </div>
+        <div class="ae-cart-item">
+          <div class="ae-cart-img">👟</div>
+          <div class="ae-cart-info">
+            <div class="ae-cart-brand">Puma</div>
+            <div class="ae-cart-name">Suede Classic Sneakers</div>
+            <div class="ae-cart-size">Black/White · AI-fitted</div>
+            <div class="ae-cart-size-ai">
+              Size UK 9 · 91% confidence · ↓ return risk
+            </div>
+          </div>
+          <div class="ae-cart-price">₹1,299</div>
+        </div>
+        <div class="ae-cart-summary">
+          <div class="ae-cart-row">
+            <span>Subtotal (4 items)</span><span>₹4,696</span>
+          </div>
+          <div class="ae-cart-row">
+            <span>Delivery</span><span style="color: #14ae5c">Free</span>
+          </div>
+          <div class="ae-cart-row total">
+            <span>Total</span><span>₹4,696</span>
+          </div>
+        </div>
+        <div class="ae-return-block">
+          <div class="ae-return-label">AI sizing impact on returns</div>
+          <div class="ae-return-row">
+            <span style="color: var(--color-text-secondary); font-size: 11px"
+              >Expected return rate</span
+            >
+            <span class="ae-return-good">↓ 22% lower than avg</span>
+          </div>
+          <div class="ae-return-row" style="margin-top: 4px">
+            <span style="color: var(--color-text-secondary); font-size: 11px"
+              >Operational cost saved</span
+            >
+            <span style="color: #14ae5c; font-size: 12px; font-weight: 500"
+              >₹180 per order</span
+            >
+          </div>
+        </div>
+        <button class="ae-place-btn">PLACE ORDER — ₹4,696 →</button>
+        <div class="ae-secured">
+          🔒 Secured · Express delivery · Easy returns
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-btns">
+    <button
+      onclick="goTo(currentScreen - 1)"
+      id="back-btn"
+      style="opacity: 0.3"
+    >
+      ← Back
+    </button>
+    <button class="primary" id="next-btn" onclick="goTo(1)">
+      Next Screen →
+    </button>
+  </div>
+</div>
+
+<script>
+  let currentScreen = 0;
+  const labels = [
+    "01 — Current Myntra (problem)",
+    "02 — AlterEgo Input (event-first + 3 upload sources)",
+    "03 — AI Processing (4 agents running)",
+    "04 — Lookbook (why this works for YOU + before/after)",
+    "05 — Cart (AI sizing + returns + AOV headline)",
+  ];
+  function goTo(n) {
+    if (n < 0 || n > 4) return;
+    document.querySelector("#s" + currentScreen).classList.remove("active");
+    document.querySelectorAll(".dot")[currentScreen].classList.remove("active");
+    currentScreen = n;
+    document.querySelector("#s" + currentScreen).classList.add("active");
+    document.querySelectorAll(".dot")[currentScreen].classList.add("active");
+    document.getElementById("screen-label").textContent = labels[currentScreen];
+    document.getElementById("back-btn").style.opacity =
+      currentScreen === 0 ? "0.3" : "1";
+    const nb = document.getElementById("next-btn");
+    if (currentScreen === 4) {
+      nb.textContent = "↗ Ask Claude what to build next";
+      nb.onclick = () =>
+        sendPrompt(
+          "The AlterEgo v2 prototype is done. What should I refine before the hackathon presentation tomorrow?",
+        );
+    } else {
+      nb.textContent = "Next Screen →";
+      nb.onclick = () => goTo(currentScreen + 1);
+    }
+    if (currentScreen === 2) startLoading();
+  }
+  let lt = null;
+  function startLoading() {
+    if (lt) clearInterval(lt);
+    let pct = 38,
+      phase = 1;
+    document.getElementById("progfill").style.width = "38%";
+    document.getElementById("prog-pct").textContent = "38%";
+    document.getElementById("si0").textContent = "✓";
+    document.getElementById("si0").className = "ae-step-icon done";
+    document.getElementById("si1").textContent = "⟳";
+    document.getElementById("si1").className = "ae-step-icon active";
+    document
+      .getElementById("si1")
+      .nextElementSibling.querySelector(".ae-step-detail").className =
+      "ae-step-detail active";
+    document
+      .getElementById("si1")
+      .nextElementSibling.querySelector(".ae-step-detail").innerHTML =
+      '<span class="pulse-dot"></span>Extracting silhouette cues from AP Dhillon...';
+    document.getElementById("si2").textContent = "—";
+    document.getElementById("si2").className = "ae-step-icon idle";
+    document
+      .getElementById("si2")
+      .nextElementSibling.querySelector(".ae-step-detail").className =
+      "ae-step-detail";
+    document
+      .getElementById("si2")
+      .nextElementSibling.querySelector(".ae-step-detail").textContent =
+      "Pending — matching Myntra inventory";
+    document.getElementById("si3").textContent = "—";
+    document.getElementById("si3").className = "ae-step-icon idle";
+    document
+      .getElementById("si3")
+      .nextElementSibling.querySelector(".ae-step-detail").className =
+      "ae-step-detail";
+    document
+      .getElementById("si3")
+      .nextElementSibling.querySelector(".ae-step-detail").textContent =
+      "Pending — farewell · evening · outdoor · ₹5000";
+    lt = setInterval(() => {
+      pct = Math.min(pct + Math.floor(Math.random() * 8 + 3), 100);
+      document.getElementById("progfill").style.width = pct + "%";
+      document.getElementById("prog-pct").textContent = pct + "%";
+      if (pct >= 58 && phase === 1) {
+        phase = 2;
+        document.getElementById("si1").textContent = "✓";
+        document.getElementById("si1").className = "ae-step-icon done";
+        document.getElementById("si2").textContent = "⟳";
+        document.getElementById("si2").className = "ae-step-icon active";
+        document
+          .getElementById("si2")
+          .nextElementSibling.querySelector(".ae-step-detail").className =
+          "ae-step-detail active";
+        document
+          .getElementById("si2")
+          .nextElementSibling.querySelector(".ae-step-detail").innerHTML =
+          '<span class="pulse-dot"></span>Scanning 12,000 Myntra products...';
+      }
+      if (pct >= 80 && phase === 2) {
+        phase = 3;
+        document.getElementById("si2").textContent = "✓";
+        document.getElementById("si2").className = "ae-step-icon done";
+        document.getElementById("si3").textContent = "⟳";
+        document.getElementById("si3").className = "ae-step-icon active";
+        document
+          .getElementById("si3")
+          .nextElementSibling.querySelector(".ae-step-detail").className =
+          "ae-step-detail active";
+        document
+          .getElementById("si3")
+          .nextElementSibling.querySelector(".ae-step-detail").innerHTML =
+          '<span class="pulse-dot"></span>Merging style DNA + event context + budget...';
+      }
+      if (pct >= 100) {
+        clearInterval(lt);
+        document.getElementById("si3").textContent = "✓";
+        document.getElementById("si3").className = "ae-step-icon done";
+        setTimeout(() => goTo(3), 700);
+      }
+    }, 280);
+  }
+  goTo(0);
+</script>
